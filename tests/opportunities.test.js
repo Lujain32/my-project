@@ -76,3 +76,27 @@ describe('official link check', () => {
     expect(isSafeUrl(undefined)).toBe(false);
   });
 });
+
+describe('filters and keyword search (ticket 06)', () => {
+  const list = [
+    { title: 'Machine Learning Fellowship', provider: 'Uni A', summary: 'AI research.', fields: ['ai'], level: 'phd', funding: 'full', country: 'Germany', deadline: null, eligibleNationalities: ['ALL'] },
+    { title: 'Cyber Internship', provider: 'Lab B', summary: 'Security work with MACHINE LEARNING tools.', fields: ['cybersecurity'], level: 'internship', funding: 'partial', country: 'Canada', deadline: null, eligibleNationalities: ['ALL'] },
+    { title: 'Data Masters', provider: 'Uni C', summary: 'Data science degree.', fields: ['data-science', 'ai'], level: 'masters', funding: 'full', country: 'Germany', deadline: null, eligibleNationalities: ['ALL'] },
+  ];
+  const base = { nationality: 'JO', showClosed: false, today: TODAY };
+  const titles = (filters) => visibleOpportunities(list, { ...base, filters }).map((o) => o.title);
+
+  it('combines filters', () => {
+    expect(titles({ field: 'ai', country: 'Germany', funding: 'full' })).toEqual(['Machine Learning Fellowship', 'Data Masters']);
+    expect(titles({ field: 'ai', level: 'masters' })).toEqual(['Data Masters']);
+  });
+
+  it('matches a keyword in the title or summary, ignoring case', () => {
+    expect(titles({ keyword: 'machine learning' })).toEqual(['Machine Learning Fellowship', 'Cyber Internship']);
+    expect(titles({ keyword: 'uni c' })).toEqual(['Data Masters']);
+  });
+
+  it('shows everything with no filters', () => {
+    expect(titles(undefined)).toHaveLength(3);
+  });
+});

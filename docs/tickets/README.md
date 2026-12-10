@@ -22,6 +22,7 @@ The order follows the task's rule: the boring one first, then the spine (see opp
 | 06 | [Filters, keyword search, and Clear filters](06-filters-and-search.md) | Spine (brief's demo step 1) | 3 h | 02 |
 | 07 | [Assistant error messages and privacy notice](07-assistant-errors-and-privacy.md) | States | 2 h | 02, 03 |
 | 08 | [Export and import a backup](08-backup-export-import.md) | Protection | 4 h | 04 |
+| 09 | [Welcome page](09-welcome-page.md) | First impression | 1.5 h | 01 |
 
 Sizes are estimates for planning, not commitments.
 

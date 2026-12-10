@@ -149,3 +149,48 @@ button.button:disabled {
 .button--secondary:hover {
   background: var(--navy-100);
 }
+
+/* Privacy notice (ticket 07, R18). */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--navy-100);
+}
+
+.notice__text {
+  flex: 1 1 320px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.notice--short {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--slate-600);
+}
+
+/* Save to My Space (ticket 04). */
+.save-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--navy-200);
+}
+
+.save-form__title {
+  flex: 1 1 240px;
+}
+
+.assistant-error a,
+.assistant-status a {
+  color: inherit;
+  font-weight: 600;
+}

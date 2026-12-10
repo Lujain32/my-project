@@ -1,17 +1,832 @@
 [
   {
-    "id": "daad-epos-2027",
-    "title": "DAAD EPOS Master's Scholarship",
-    "provider": "DAAD",
+    "id": "chevening-2027",
+    "title": "Chevening Scholarships 2027/28",
+    "provider": "UK Government (FCDO)",
     "level": "masters",
-    "fields": ["computer-science", "ai"],
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science",
+      "cybersecurity",
+      "information-technology"
+    ],
     "funding": "full",
-    "country": "Germany",
+    "country": "United Kingdom",
+    "deadline": "2026-10-06",
+    "summary": "One-year master's at a UK university, covering tuition, a monthly stipend and return flights. This round has closed; the next one usually opens in August.",
+    "requirements": [
+      "Bachelor's degree",
+      "Two years of work experience (2,800 hours)",
+      "Three UK course choices"
+    ],
+    "officialUrl": "https://www.chevening.org/scholarships/application-timeline/",
+    "lastVerified": "2026-12-10",
+    "eligibleNationalities": [
+      "DZ",
+      "KM",
+      "DJ",
+      "EG",
+      "IQ",
+      "JO",
+      "LB",
+      "LY",
+      "MR",
+      "MA",
+      "PS",
+      "SO",
+      "SD",
+      "SY",
+      "TN",
+      "YE"
+    ],
+    "eligibilityNote": "Gulf countries (Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, UAE) aren't eligible."
+  },
+  {
+    "id": "mbzuai-msc-2027",
+    "title": "MBZUAI Master of Science in AI (Fall 2027)",
+    "provider": "Mohamed bin Zayed University of Artificial Intelligence",
+    "level": "masters",
+    "fields": [
+      "ai",
+      "computer-science",
+      "data-science"
+    ],
+    "funding": "full",
+    "country": "United Arab Emirates",
+    "deadline": "2026-12-15",
+    "summary": "Research master's degrees in machine learning, computer vision, natural language processing and related AI areas. Admitted full-time MSc students get free tuition, a monthly stipend, health insurance, a yearly flight home and a UAE student visa.",
+    "requirements": [
+      "STEM bachelor's degree",
+      "Minimum CGPA 3.0 or 3.5 (depends on the program)",
+      "Proof of English",
+      "Online screening exam",
+      "Two references"
+    ],
+    "officialUrl": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions",
+    "lastVerified": "2026-12-10",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "The Master in Applied AI (MAAI) is fee-paying and is not covered by the scholarship."
+  },
+  {
+    "id": "mbzuai-phd-2027",
+    "title": "MBZUAI PhD in AI (Fall 2027)",
+    "provider": "Mohamed bin Zayed University of Artificial Intelligence",
+    "level": "phd",
+    "fields": [
+      "ai",
+      "computer-science"
+    ],
+    "funding": "full",
+    "country": "United Arab Emirates",
+    "deadline": "2026-12-15",
+    "summary": "Fully funded doctoral study in AI research areas in Abu Dhabi. Admitted full-time PhD students receive the university scholarship with tuition, stipend and visa support.",
+    "requirements": [
+      "STEM bachelor's or master's degree",
+      "Proof of English",
+      "Research statement",
+      "References"
+    ],
+    "officialUrl": "https://mbzuai.ac.ae/study/graduate-admission-process/",
+    "lastVerified": "2026-12-10",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": null
+  },
+  {
+    "id": "epfl-excellence-fellowship-2027",
+    "title": "EPFL Master Excellence Fellowship (2027)",
+    "provider": "EPFL",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science"
+    ],
+    "funding": "partial",
+    "country": "Switzerland",
+    "deadline": "2026-12-15",
+    "summary": "Merit fellowship of CHF 10,000 per semester for new master's students at EPFL in Lausanne. You are considered by ticking the fellowship box in the master's application, before the first-round deadline.",
+    "requirements": [
+      "Bachelor's degree with top grades",
+      "EPFL master's application",
+      "Recommendation letters by 31 January"
+    ],
+    "officialUrl": "https://www.epfl.ch/education/master/master-excellence-fellowships/how-to-apply/",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "Not open to people who already hold a master's degree.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "polimi-merit-scholarships-2027",
+    "title": "Politecnico di Milano Merit-Based International Scholarships 2027/28",
+    "provider": "Politecnico di Milano",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science",
+      "cybersecurity"
+    ],
+    "funding": "partial",
+    "country": "Italy",
+    "deadline": "2026-12-15",
+    "summary": "Platinum (EUR 10,000) and Gold (EUR 8,000) awards plus a full tuition waiver for international students starting an English-taught Master of Science in Milan. A separate scholarship application is needed.",
+    "requirements": [
+      "Application to an English-taught MSc",
+      "Scholarship application in Polimi Online Services",
+      "English certificate by 4 March 2027"
+    ],
+    "officialUrl": "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "lastVerified": "2026-12-10",
+    "eligibilityNote": null
+  },
+  {
+    "id": "eth-ssrf-2027",
+    "title": "ETH Student Summer Research Fellowship 2027",
+    "provider": "ETH Zurich, Department of Computer Science",
+    "level": "internship",
+    "fields": [
+      "computer-science",
+      "ai",
+      "cybersecurity",
+      "data-science"
+    ],
+    "funding": "full",
+    "country": "Switzerland",
+    "deadline": "2026-12-16",
+    "summary": "A two-month summer research placement in an ETH computer science lab (July to August 2027), with a CHF 4,000 stipend and travel and visa costs covered.",
+    "requirements": [
+      "Bachelor's or master's student",
+      "Transcripts and CV",
+      "Application through SiROP"
+    ],
+    "officialUrl": "https://inf.ethz.ch/studies/summer-research-fellowship.html",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "Current ETH students can't apply.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "utrip-2027",
+    "title": "University of Tokyo Research Internship Program (UTRIP) 2027",
+    "provider": "University of Tokyo, School of Science",
+    "level": "internship",
+    "fields": [
+      "computer-science",
+      "data-science"
+    ],
+    "funding": "full",
+    "country": "Japan",
+    "deadline": "2026-12-25",
+    "summary": "A six-week summer research internship in a School of Science lab in Tokyo (June to August 2027), with financial support for travel and living.",
+    "requirements": [
+      "At least one full year of a bachelor's degree completed",
+      "Recommendation letter from a science professor",
+      "Online application"
+    ],
+    "officialUrl": "https://www.s.u-tokyo.ac.jp/en/utrip/index.html",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "Aimed at students in natural sciences; check that your field has a host lab.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "kaust-ms-fall-2027",
+    "title": "KAUST MS in Computer Science (Fall 2027)",
+    "provider": "King Abdullah University of Science and Technology",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science"
+    ],
+    "funding": "full",
+    "country": "Saudi Arabia",
+    "deadline": "2027-01-03",
+    "summary": "Graduate study in computer science and related STEM programs on the Red Sea coast. Every admitted student receives the KAUST Fellowship; there is no separate scholarship application.",
+    "requirements": [
+      "Relevant bachelor's degree",
+      "Transcripts",
+      "Statement of purpose",
+      "Three referees",
+      "English test score"
+    ],
+    "officialUrl": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+    "lastVerified": "2026-12-10",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": null
+  },
+  {
+    "id": "cybersure-erasmus-mundus-2027",
+    "title": "Erasmus Mundus Master in Cybersecurity and Assurance (CYBERSURE)",
+    "provider": "CYBERSURE consortium (coordinated by NTNU)",
+    "level": "masters",
+    "fields": [
+      "cybersecurity",
+      "computer-science"
+    ],
+    "funding": "full",
+    "country": "Europe (several countries)",
+    "deadline": "2027-01-04",
+    "summary": "A two-year joint master's in information security across Nordic and European universities. Scholarship holders get tuition covered and a monthly allowance.",
+    "requirements": [
+      "Bachelor's in computer science, IT or a related field",
+      "English test",
+      "No previous Erasmus Mundus Joint Master scholarship"
+    ],
+    "officialUrl": "https://www.aalto.fi/en/study-options/cybersecurity-and-assurance-cybersure-erasmus-mundus-master-of-science-technology",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "lastVerified": "2026-12-10",
+    "eligibilityNote": null
+  },
+  {
+    "id": "aalto-excellence-scholarship-2027",
+    "title": "Aalto University Excellence Scholarship (Autumn 2027)",
+    "provider": "Aalto University",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science",
+      "cybersecurity"
+    ],
+    "funding": "partial",
+    "country": "Finland",
+    "deadline": "2027-01-05",
+    "summary": "A full tuition waiver for the whole master's degree, for top non-EU students. You request it on the master's application form; the application period runs 7 December 2026 to 5 January 2027.",
+    "requirements": [
+      "Application to an English-taught master's programme",
+      "Strong academic record"
+    ],
+    "officialUrl": "https://www.aalto.fi/en/study-at-aalto/apply-to-masters-programmes",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "Covers tuition only, not living costs.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "gates-cambridge-2027",
+    "title": "Gates Cambridge Scholarship 2027",
+    "provider": "Gates Cambridge Trust",
+    "level": "phd",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science"
+    ],
+    "funding": "full",
+    "country": "United Kingdom",
+    "deadline": "2027-01-06",
+    "summary": "Full-cost scholarships for master's and PhD study at the University of Cambridge, for applicants with a commitment to improving others' lives. You apply through the Cambridge postgraduate application.",
+    "requirements": [
+      "Application to a Cambridge postgraduate course",
+      "Strong academic record",
+      "Leadership and social commitment"
+    ],
+    "officialUrl": "https://www.gatescambridge.org/apply/timeline/",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "The deadline depends on the course: 8 December 2026 or 6 January 2027. Check your course page.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "oxford-clarendon-2027",
+    "title": "Clarendon Scholarships, University of Oxford (2027/28)",
+    "provider": "Clarendon Fund, University of Oxford",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science"
+    ],
+    "funding": "full",
+    "country": "United Kingdom",
+    "deadline": "2027-01-06",
+    "summary": "Oxford's largest graduate scholarship, covering fees and living costs. There is no separate form: apply to an eligible master's or DPhil by the course's December or January deadline (MSc Advanced Computer Science: 6 January 2027).",
+    "requirements": [
+      "Application to an Oxford master's or DPhil",
+      "Academic excellence"
+    ],
+    "officialUrl": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "lastVerified": "2026-12-10",
+    "eligibilityNote": null
+  },
+  {
+    "id": "deai-erasmus-mundus-2027",
+    "title": "Erasmus Mundus Master in Data Engineering and AI (DEAI)",
+    "provider": "DEAI consortium (coordinated by Université libre de Bruxelles)",
+    "level": "masters",
+    "fields": [
+      "data-science",
+      "ai",
+      "computer-science"
+    ],
+    "funding": "full",
+    "country": "Europe (several countries)",
+    "deadline": "2027-01-11",
+    "summary": "A two-year joint master's taught in English across European universities. Erasmus Mundus scholarship holders get tuition covered, insurance and a monthly allowance. The 2027 grant date comes from the programme's 2027 announcement; confirm it on the official page.",
+    "requirements": [
+      "Bachelor's degree (180 ECTS)",
+      "English at B2 level, for example IELTS 5.5 or TOEFL iBT 72",
+      "Final-year students can apply"
+    ],
+    "officialUrl": "https://deai.ulb.be/home/students/admission/",
+    "lastVerified": "2026-12-10",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "Erasmus+ rules cap any single nationality at 10% of those selected."
+  },
+  {
+    "id": "ediss-erasmus-mundus-2027",
+    "title": "Erasmus Mundus Master in Data-intensive Intelligent Software Systems (EDISS)",
+    "provider": "EDISS consortium (coordinated by Åbo Akademi University)",
+    "level": "masters",
+    "fields": [
+      "software-engineering",
+      "data-science",
+      "ai"
+    ],
+    "funding": "full",
+    "country": "Europe (several countries)",
+    "deadline": "2027-01-12",
+    "summary": "A two-year joint master's bridging software engineering and data science, across Finland, Sweden, Italy and Spain. The full scholarship covers participation costs and EUR 1,400 a month.",
+    "requirements": [
+      "Bachelor's in software engineering, computer science or a related field",
+      "English test",
+      "No previous Erasmus Mundus Joint Master scholarship"
+    ],
+    "officialUrl": "https://www.abo.fi/fi/opintolinjat/masters-programme-in-engineering-of-data-intensive-intelligent-software-systems-ediss/",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "lastVerified": "2026-12-10",
+    "eligibilityNote": null
+  },
+  {
+    "id": "stipendium-hungaricum-2027",
+    "title": "Stipendium Hungaricum Scholarship 2027/28",
+    "provider": "Tempus Public Foundation (Government of Hungary)",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "information-technology",
+      "ai",
+      "data-science",
+      "software-engineering"
+    ],
+    "funding": "full",
+    "country": "Hungary",
     "deadline": "2027-01-15",
-    "summary": "Fully funded postgraduate scholarships for international students to study development-related master's programs in Germany.",
-    "requirements": ["Bachelor's degree", "IELTS 6.5", "At least two years of professional experience"],
-    "eligibleNationalities": ["JO", "EG", "LB", "PS", "IQ", "SD", "YE"],
-    "officialUrl": "https://www.daad.de/en/the-daad/postgraduate-programmes-epos/",
-    "lastVerified": "2026-10-19"
+    "summary": "Hungarian government scholarship for bachelor's, master's and PhD study, with free tuition, a monthly stipend, accommodation support and medical insurance. Jordan is one of the programme's largest partners. The date follows the usual mid-January deadline; confirm it when the 2027/28 call opens.",
+    "requirements": [
+      "Citizen of a partner country",
+      "Nomination by your country's sending partner",
+      "Entry requirements of the chosen Hungarian programme"
+    ],
+    "officialUrl": "https://stipendiumhungaricum.hu/partners/",
+    "lastVerified": "2026-12-10",
+    "eligibleNationalities": [
+      "DZ",
+      "BH",
+      "EG",
+      "IQ",
+      "JO",
+      "KW",
+      "LB",
+      "LY",
+      "MA",
+      "OM",
+      "PS",
+      "SD",
+      "SY",
+      "TN",
+      "AE",
+      "YE"
+    ],
+    "eligibilityNote": "Each country supports different study fields. Check your country's list on the official site."
+  },
+  {
+    "id": "kth-scholarship-2027",
+    "title": "KTH Scholarship 2027",
+    "provider": "KTH Royal Institute of Technology",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science",
+      "information-technology"
+    ],
+    "funding": "partial",
+    "country": "Sweden",
+    "deadline": "2027-01-15",
+    "summary": "Covers the full tuition fee of a KTH master's programme for fee-paying students. Apply to KTH as your first choice on universityadmissions.se, then fill in the scholarship form between 1 December 2026 and 15 January 2027.",
+    "requirements": [
+      "KTH master's programme as first priority",
+      "Application fee paid",
+      "Motivation on contributing to sustainable development"
+    ],
+    "officialUrl": "https://www.kth.se/en/studies/master/kth-scholarship-1.72827",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "Tuition only; living costs are not included.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "emildai-erasmus-mundus-2027",
+    "title": "Erasmus Mundus Master in Law, Data and AI (EMILDAI)",
+    "provider": "EMILDAI consortium (coordinated by Dublin City University)",
+    "level": "masters",
+    "fields": [
+      "ai",
+      "data-science",
+      "cybersecurity"
+    ],
+    "funding": "full",
+    "country": "Europe (several countries)",
+    "deadline": "2027-01-17",
+    "summary": "A two-year master's where law meets computing: data protection, AI ethics and cybersecurity, with a computing stream for IT graduates. Full scholarships are decided in the first round.",
+    "requirements": [
+      "Honours degree in computing, law or a related field",
+      "English proficiency",
+      "Two reference letters"
+    ],
+    "officialUrl": "https://www.dcu.ie/courses/postgraduate/school-law-and-government/european-master-law-data-and-artificial-intelligence",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "First-round date (17 January 2027) from the programme's 2027 announcement; confirm it on the official page.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "cern-summer-student-2027",
+    "title": "CERN Summer Student Programme 2027",
+    "provider": "CERN",
+    "level": "internship",
+    "fields": [
+      "computer-science",
+      "data-science",
+      "software-engineering"
+    ],
+    "funding": "full",
+    "country": "Switzerland",
+    "deadline": "2027-01-21",
+    "summary": "An 8 to 13 week summer at CERN in Geneva working on real projects, including computing, with lectures. It pays a daily allowance of CHF 94 and includes health insurance.",
+    "requirements": [
+      "Bachelor's or master's student in physics, engineering, computer science or maths",
+      "Good English",
+      "CV and motivation letter"
+    ],
+    "officialUrl": "https://careers.cern/summer",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "Students from the USA, Canada and Japan apply through their own national programmes.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "28digital-master-school-2027",
+    "title": "28DIGITAL (EIT Digital) Master School Scholarship 2027",
+    "provider": "28DIGITAL Master School",
+    "level": "masters",
+    "fields": [
+      "ai",
+      "cybersecurity",
+      "data-science",
+      "software-engineering"
+    ],
+    "funding": "partial",
+    "country": "Europe (several countries)",
+    "deadline": "2027-01-31",
+    "summary": "Two-year double-degree master's programmes in digital tech and entrepreneurship across European universities. The school offers full or half tuition waivers, requested in the application.",
+    "requirements": [
+      "Bachelor's in a related field",
+      "Application fee (EUR 75)",
+      "Apply in Period 1 if you need a visa"
+    ],
+    "officialUrl": "https://masterschool.eitdigital.eu/faq",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "lastVerified": "2026-12-10",
+    "eligibilityNote": null
+  },
+  {
+    "id": "nl-scholarship-2027",
+    "title": "NL Scholarship (formerly Holland Scholarship) 2027/28",
+    "provider": "Dutch Ministry of Education, Culture and Science (via Nuffic)",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science",
+      "information-technology"
+    ],
+    "funding": "partial",
+    "country": "Netherlands",
+    "deadline": "2027-02-01",
+    "summary": "A one-off EUR 5,000 award for non-EEA students starting a master's at a participating Dutch university. Each university sets its own deadline; many use 1 February 2027.",
+    "requirements": [
+      "Non-EEA nationality",
+      "No previous Dutch degree",
+      "Admission to a participating programme"
+    ],
+    "officialUrl": "https://studyinnl.org/finances/nl-scholarship",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "Check your university's own deadline; some are earlier than 1 February.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "hbku-graduate-2027",
+    "title": "HBKU Graduate Scholarships, Fall 2027",
+    "provider": "Hamad Bin Khalifa University",
+    "level": "masters",
+    "fields": [
+      "data-science",
+      "cybersecurity",
+      "computer-science",
+      "ai"
+    ],
+    "funding": "partial",
+    "country": "Qatar",
+    "deadline": "2027-02-01",
+    "summary": "Master's and PhD programmes in Doha, including Data Science and Engineering and Cybersecurity. Admitted international students can receive tuition waivers and a monthly stipend.",
+    "requirements": [
+      "Bachelor's in computer science, IT, engineering or maths",
+      "Online application to HBKU"
+    ],
+    "officialUrl": "https://www.hbku.edu.qa/cse/admission-requirements",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "Funding is not guaranteed for every admitted student.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "ipcvai-erasmus-mundus-2027",
+    "title": "Erasmus Mundus Master in AI for Image Processing and Computer Vision (IPCVai)",
+    "provider": "IPCVai consortium (Budapest, Madrid, Bordeaux)",
+    "level": "masters",
+    "fields": [
+      "ai",
+      "computer-science"
+    ],
+    "funding": "full",
+    "country": "Europe (several countries)",
+    "deadline": "2027-02-02",
+    "summary": "A two-year master's in computer vision across Hungary, Spain and France. Scholarship holders get EUR 1,400 a month plus participation costs. The date follows last year's 2 February deadline; confirm it when the call opens.",
+    "requirements": [
+      "Technical bachelor's (CS, EE, maths or physics)",
+      "Strong programming",
+      "English proficiency"
+    ],
+    "officialUrl": "https://ipcv.eu",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "lastVerified": "2026-12-10",
+    "eligibilityNote": null
+  },
+  {
+    "id": "turkiye-burslari-2027",
+    "title": "Türkiye Scholarships (Türkiye Bursları) 2027",
+    "provider": "Presidency for Turks Abroad and Related Communities (YTB)",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "software-engineering",
+      "information-technology",
+      "ai"
+    ],
+    "funding": "full",
+    "country": "Türkiye",
+    "deadline": "2027-02-20",
+    "summary": "Turkish government scholarship covering tuition, a monthly stipend, a dorm place, health insurance and a one-year Turkish language course. The date follows YTB's usual 10 January to 20 February window; confirm it on the official site.",
+    "requirements": [
+      "Bachelor's degree, or graduating before August 2027",
+      "Minimum grade average set by YTB",
+      "Interview if shortlisted"
+    ],
+    "officialUrl": "https://www.turkiyeburslari.gov.tr/",
+    "lastVerified": "2026-12-10",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": null
+  },
+  {
+    "id": "sisgp-2027",
+    "title": "Swedish Institute Scholarships for Global Professionals 2027/28",
+    "provider": "Swedish Institute",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "information-technology",
+      "ai",
+      "data-science"
+    ],
+    "funding": "full",
+    "country": "Sweden",
+    "deadline": "2027-02-24",
+    "summary": "Covers tuition, a monthly living allowance and a travel grant for a master's in Sweden. Apply to an eligible programme by 15 January 2027, then to SI between 8 and 24 February 2027.",
+    "requirements": [
+      "Citizen of an eligible country",
+      "Work and leadership experience",
+      "Admission to an SI-eligible master's programme"
+    ],
+    "officialUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+    "eligibleNationalities": [
+      "EG",
+      "IQ",
+      "JO",
+      "MA"
+    ],
+    "eligibilityNote": "Country list from the official page's latest call; check the 2027/28 list before applying.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "csc-nankai-2027",
+    "title": "Chinese Government Scholarship at Nankai University (Type B), 2027",
+    "provider": "China Scholarship Council and Nankai University",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science"
+    ],
+    "funding": "full",
+    "country": "China",
+    "deadline": "2027-03-20",
+    "summary": "Full scholarship (tuition, housing, insurance and a monthly stipend) for master's or PhD study at Nankai University, applied for through the university route. Each university sets its own deadline.",
+    "requirements": [
+      "Non-Chinese citizen",
+      "Bachelor's degree for master's study",
+      "Applications in both the CSC and Nankai systems"
+    ],
+    "officialUrl": "https://studyinchina.csc.edu.cn/",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "Only one Type B application is allowed per year.",
+    "lastVerified": "2026-12-10"
+  },
+  {
+    "id": "gsoc-2027",
+    "title": "Google Summer of Code 2027",
+    "provider": "Google",
+    "level": "training",
+    "fields": [
+      "software-engineering",
+      "computer-science",
+      "ai"
+    ],
+    "funding": "partial",
+    "country": "Online",
+    "deadline": "2027-03-31",
+    "summary": "A paid, remote programme where new contributors write code for open-source organisations with a mentor over the summer. The 2027 dates aren't published yet; the date follows last year's 31 March deadline.",
+    "requirements": [
+      "18 or older",
+      "New to open source",
+      "Project proposal to a mentoring organisation"
+    ],
+    "officialUrl": "https://developers.google.com/open-source/gsoc/timeline",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "lastVerified": "2026-12-10",
+    "eligibilityNote": null
+  },
+  {
+    "id": "utwente-scholarship-2027",
+    "title": "University of Twente Scholarship (UTS) 2027",
+    "provider": "University of Twente",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science",
+      "cybersecurity"
+    ],
+    "funding": "partial",
+    "country": "Netherlands",
+    "deadline": "2027-04-01",
+    "summary": "Merit scholarship of EUR 3,000 to 22,000 for the first year of a master's at the University of Twente, for top non-EU students.",
+    "requirements": [
+      "Top 5 to 10% of your class",
+      "Admission to an eligible MSc",
+      "IELTS 6.5 or equivalent"
+    ],
+    "officialUrl": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "lastVerified": "2026-12-10",
+    "eligibilityNote": null
+  },
+  {
+    "id": "oist-research-internship-fall-2027",
+    "title": "OIST Research Internship (Fall 2027)",
+    "provider": "Okinawa Institute of Science and Technology",
+    "level": "internship",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science"
+    ],
+    "funding": "full",
+    "country": "Japan",
+    "deadline": "2027-04-15",
+    "summary": "A four to six month research placement in an OIST lab in Okinawa, with a daily allowance, a return flight and housing. It suits students who may later apply to OIST's PhD program.",
+    "requirements": [
+      "Enrolled in or graduated from a bachelor's or master's program",
+      "CV and recommendation letters",
+      "Application fee in JPY"
+    ],
+    "officialUrl": "https://www.oist.jp/admissions/research-internship/apply-research-internship",
+    "lastVerified": "2026-12-10",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": null
+  },
+  {
+    "id": "kaust-vsrp",
+    "title": "KAUST Visiting Student Research Program (VSRP)",
+    "provider": "King Abdullah University of Science and Technology",
+    "level": "internship",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science",
+      "software-engineering"
+    ],
+    "funding": "full",
+    "country": "Saudi Arabia",
+    "deadline": null,
+    "summary": "A research internship of three to six months with a KAUST faculty mentor. It pays a monthly stipend of USD 1,000 and covers flights and a private room on campus. Applications are open all year.",
+    "requirements": [
+      "3rd or 4th year bachelor's student, or master's student, in STEM",
+      "GPA 3.5 out of 4 or equivalent",
+      "Proof of English",
+      "Faculty recommendation letter"
+    ],
+    "officialUrl": "https://admissions.kaust.edu.sa/study/internships",
+    "lastVerified": "2026-12-10",
+    "eligibleNationalities": [
+      "ALL"
+    ],
+    "eligibilityNote": "PhD students and KAUST alumni can't apply."
+  },
+  {
+    "id": "fulbright-jordan-ffsp",
+    "title": "Fulbright Foreign Student Program for Jordanians",
+    "provider": "Fulbright Commission in Jordan",
+    "level": "masters",
+    "fields": [
+      "computer-science",
+      "ai",
+      "data-science",
+      "cybersecurity",
+      "information-technology",
+      "software-engineering"
+    ],
+    "funding": "full",
+    "country": "United States",
+    "deadline": null,
+    "summary": "Fully funded two-year master's study in the United States for Jordanian students, in nearly every field except clinical ones. The official page lists no application deadline.",
+    "requirements": [
+      "Jordanian citizen living in Jordan",
+      "Bachelor's degree",
+      "English proficiency test"
+    ],
+    "officialUrl": "https://www.fulbright.org.jo/jordanian-programs/jordanian-student-scholarship",
+    "lastVerified": "2026-12-10",
+    "eligibleNationalities": [
+      "JO"
+    ],
+    "eligibilityNote": "Applicants must live in Jordan during the whole selection process."
   }
 ]

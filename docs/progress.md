@@ -56,6 +56,8 @@ Add one line per working session: date, what was done, what's next.
 
 ## What the model got wrong this week, and how I caught it
 
+_Write this in your own words. These are the facts to work from._
+
 1. **The skip link could stop the whole site** (ticket 01). The model's code attached the skip link's click handler before starting the router, so a missing skip link would have stopped every screen. I caught it in the third reading pass ("which line breaks first?") and sent it back.
 2. **The model overstated its own fix** (ticket 01). Its PR description said moving the router "fixed" the skip-link problem, but the error still happened. The fresh-chat review caught it, not me and not the chat that wrote it.
 3. **The model broke a rule we wrote** (ticket 02). It grew `styles.css` to 376 lines, against rule 6 (about 200 lines). The tests passed and the screen worked, so only the fresh-chat review caught it, with "request changes".
@@ -66,3 +68,4 @@ Add one line per working session: date, what was done, what's next.
 
 **My own mistake:** I uploaded docs straight to `main` through GitHub's website, which broke `workflow.md` and D22 on the day D22 was written. I fixed the branch by merging `main` into it, and from now on every change goes through git on my computer.
 
+- **10 Dec 2026:** demo push (D23). Built tickets 04 to 09 on `feature/demo-ready`: save letters to My Space, 10 checked listings with `npm run check-data`, filters and search, the assistant's error messages and privacy notice, export and import backup, and the welcome page. Added the per-visitor limit (D24) and `server.js` for hosting outside Netlify (D25). 46 tests pass. Next: demo night, then re-check the three unconfirmed dates.

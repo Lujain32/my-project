@@ -70,3 +70,50 @@ describe('handler', () => {
     expect(fakeFetch).not.toHaveBeenCalled();
   });
 });
+
+describe('isRateLimited (D24)', () => {
+  it('allows 8 letters in 10 minutes, then says busy, then allows again', async () => {
+    const { isRateLimited } = await import('../netlify/functions/letter.js');
+    const start = 1_000_000;
+    for (let i = 0; i < 8; i += 1) {
+      expect(isRateLimited('visitor-a', start + i)).toBe(false);
+    }
+    expect(isRateLimited('visitor-a', start + 10)).toBe(true);
+    expect(isRateLimited('visitor-b', start + 10)).toBe(false);
+    expect(isRateLimited('visitor-a', start + 10 * 60 * 1000 + 20)).toBe(false);
+  });
+});
+
+describe('fallback model (D28)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('tries the second model when the first is overloaded', async () => {
+    const urls = [];
+    vi.stubGlobal('fetch', async (url) => {
+      urls.push(url);
+      return urls.length === 1
+        ? new Response(null, { status: 503 })
+        : Response.json({ candidates: [{ content: { parts: [{ text: 'Dear committee' }] } }] });
+    });
+    process.env.GEMINI_API_KEY = 'test-key';
+    const request = new Request('http://localhost/api/letter', {
+      method: 'POST',
+      body: JSON.stringify({ mode: 'draft', inputs: { opportunity: 'KAUST', keyPoints: 'BSc' } }),
+    });
+    const response = await handler(request, { ip: 'fallback-test' });
+    expect(response.status).toBe(200);
+    expect(urls).toHaveLength(2);
+    expect(urls[1]).toContain('gemini-3.5-flash-lite');
+  });
+
+  it('says busy when both models are overloaded', async () => {
+    vi.stubGlobal('fetch', async () => new Response(null, { status: 503 }));
+    process.env.GEMINI_API_KEY = 'test-key';
+    const request = new Request('http://localhost/api/letter', {
+      method: 'POST',
+      body: JSON.stringify({ mode: 'draft', inputs: { opportunity: 'KAUST', keyPoints: 'BSc' } }),
+    });
+    const response = await handler(request, { ip: 'fallback-test-2' });
+    expect(response.status).toBe(429);
+  });
+});

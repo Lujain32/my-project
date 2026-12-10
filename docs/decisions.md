@@ -326,3 +326,59 @@ Exact versions are recorded in `package-lock.json`.
 
 **Watch:** before demo night, check that enough credits are left for the final deploy. If not, demo from the latest deploy preview.
 
+
+## D23. Finish the demo scope in one push
+
+**Date:** 10 Dec 2026 · **Status:** Accepted
+
+**Context:** demo night is this week, with Dr. Rula from IEEE WIE Jordan Section attending. Tickets 04 to 09 were still open, and there was no time for one branch, PR and fresh-chat review per ticket.
+
+**Decision:** tickets 04 (save letter), 05 (10 verified opportunities and `check-data`), 06 (filters and search), 07 (assistant errors and privacy notice), 08 (backup) and 09 (welcome page) were built together on one branch, `feature/demo-ready`, and merged in one pull request. The project owner handed the detailed choices to the model and will review them in the files afterwards. All 46 tests pass, and the full user story was run in a real browser before merging.
+
+**Rejected:** dropping tickets to keep one PR per ticket. The demo needs the whole story (find, write, save, back up) to work end to end.
+
+## D24. A per-visitor limit on `/api/letter`
+
+**Date:** 10 Dec 2026 · **Status:** Accepted
+
+**Context:** once production is public after 12 Dec, anyone could call `/api/letter` and use up the free Gemini quota before demo night.
+
+**Decision:** the function allows 8 letters per visitor (IP address) per 10 minutes, then answers 429, which the page shows as "The assistant is busy". The count lives in memory, so it's a best effort that resets when the server restarts, not a guarantee.
+
+**Rejected:** a login (breaks "no account needed"), and a paid rate-limiting service (breaks zero cost).
+
+## D25. A small Node server, so the site can run outside Netlify
+
+**Date:** 10 Dec 2026 · **Status:** Accepted
+
+**Context:** Netlify production deploys are paused until 12 Dec (D22). The mentor offered to host projects at `<name>.redamo.work`.
+
+**Decision:** `server.js` (Node 22, no packages) serves the built `dist/` folder and sends `POST /api/letter` to the same function Netlify uses. Run with `npm ci && npm run build && GEMINI_API_KEY=... PORT=3000 npm start`. The requested address is `scholaroo.redamo.work`. Scholaroo has no login, so no test account is needed.
+
+## D26. The welcome page and the new home route (ticket 09)
+
+**Date:** 10 Dec 2026 · **Status:** Accepted
+
+**Decision:** `#/` shows a full-screen welcome page every visit: the large logo, one intro sentence, three short lines (Find, Write, Keep), and a see-through **Get started** button. The navigation bar is hidden there. Opportunities moved to `#/opportunities`; the logo in the nav leads back to the welcome page.
+
+**Rejected:** showing it on the first visit only. It's the opening of the demo story, so it stays on every visit.
+
+## D27. Which listings made the first 10
+
+**Date:** 10 Dec 2026 · **Status:** Accepted
+
+**Decision:** the 10 listings were checked on 10 Dec 2026: MBZUAI MSc and PhD, KAUST MS and VSRP, Erasmus Mundus DEAI, Stipendium Hungaricum, Türkiye Scholarships, OIST Research Internship, Fulbright for Jordanians, and Chevening (closed, kept to show **Show closed**). The old DAAD EPOS entry was removed: EPOS has no single deadline (each course sets its own), and its nationality list had been guessed.
+
+**Update, same day:** the project owner asked for 30 listings, so 20 more were added and checked on 10 Dec 2026 (EPFL, Politecnico di Milano, ETH summer fellowship, UTRIP, CYBERSURE, Aalto, Gates Cambridge, Oxford Clarendon, EDISS, KTH, EMILDAI, CERN summer students, 28DIGITAL, NL Scholarship, HBKU, IPCVai, Swedish Institute, Chinese Government Scholarship at Nankai, Google Summer of Code, University of Twente). The file is now ordered by deadline, soonest first.
+
+**Known gaps:** some 2027 dates aren't on the official pages yet (DEAI, Stipendium Hungaricum, Türkiye, EMILDAI, IPCVai, Google Summer of Code). Each card says so in its summary or note. Re-check them when the calls open.
+
+## D28. A second model when Gemini is overloaded
+
+**Date:** 10 Dec 2026 · **Status:** Accepted
+
+**Context:** while testing the demo branch, `gemini-3.1-flash-lite` answered 503 "This model is currently experiencing high demand" for over 30 minutes. The page showed the general error, because the function turned 503 into 502.
+
+**Decision:** a 503 from the first model sends the same request to `gemini-3.5-flash-lite`, inside the same 9-second limit. If both are overloaded, the function answers 429, so the page says "The assistant is busy, try again in a few minutes. Your text is safe."
+
+**Rejected:** retrying the same model (it stays overloaded for hours at a time), and a paid tier (breaks zero cost).

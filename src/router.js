@@ -1,14 +1,18 @@
 import { opportunitiesScreen } from './screens/opportunities.js';
 import { assistantScreen } from './screens/assistant.js';
-import { spaceScreen, notFoundScreen } from './screens/placeholders.js';
+import { spaceScreen } from './screens/space.js';
+import { welcomeScreen } from './screens/welcome.js';
+import { notFoundScreen } from './screens/placeholders.js';
 
+// #/ is the welcome page; the list moved to #/opportunities (ticket 09).
 const routes = {
-  '/': opportunitiesScreen,
+  '/': welcomeScreen,
+  '/opportunities': opportunitiesScreen,
   '/assistant': assistantScreen,
   '/space': spaceScreen,
 };
 
-// "#/space" becomes "/space". An empty hash ("" or "#") means the home screen.
+// "#/space" becomes "/space". An empty hash ("" or "#") means the welcome page.
 export function getPath(hash) {
   const path = hash.replace(/^#/, '');
   return path === '' ? '/' : path;
@@ -39,6 +43,7 @@ function render(moveFocus) {
   const screen = matchRoute(path);
   const main = document.getElementById('main');
   main.innerHTML = screen();
+  document.body.classList.toggle('is-welcome', screen === welcomeScreen);
   markCurrentLink(path);
   if (moveFocus) {
     main.focus();

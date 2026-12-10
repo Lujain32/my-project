@@ -1,14 +1,16 @@
 import '../styles/assistant.css';
-import { requestDraft } from '../lib/letter-client.js';
+import { requestDraft, messageForStatus, MESSAGES } from '../lib/letter-client.js';
+import { noticeHtml, saveFormHtml, resetSave, setupAssistantSave } from './assistant-save.js';
 
-// One message for every failure for now. Ticket 07 splits it into
-// separate messages for busy, timeout, too long and offline.
-const ERROR_MESSAGE = 'Something went wrong. Your text is safe. Please try again.';
+const MAX_INPUT_CHARS = 4000; // the same limit as the function (rule 12)
 
-// Nothing typed here is saved (D14).
+// Nothing typed in the inputs is saved (D14). The letter is saved only
+// when the user presses Save to My Space (rule 14).
 export function assistantScreen() {
+  resetSave();
   return `
     <h1 class="page-title">Letter Assistant</h1>
+    <div id="assistant-notice">${noticeHtml()}</div>
 
     <div class="tabs" role="tablist" aria-label="Mode">
       <button class="tabs__tab" type="button" role="tab" id="tab-draft" aria-selected="true" aria-controls="panel-draft">Draft</button>
@@ -40,7 +42,7 @@ export function assistantScreen() {
       </div>
     </section>
 
-    <p class="assistant-error" id="assistant-error" role="alert"></p>
+    <p class="assistant-error" id="assistant-error" role="alert" aria-live="assertive"></p>
 
     <section class="assistant-panel">
       <label class="assistant-label" for="editor">Your letter</label>
@@ -49,6 +51,7 @@ export function assistantScreen() {
         <button class="button button--secondary" type="button" id="copy" disabled>Copy</button>
         <p class="assistant-status" id="copy-status" role="status"></p>
       </div>
+      ${saveFormHtml()}
     </section>
   `;
 }
@@ -57,50 +60,66 @@ function valueOf(id) {
   return document.getElementById(id)?.value.trim() ?? '';
 }
 
-// Generate needs both required fields. Copy needs text in the editor.
-function updateButtons() {
+function showError(message) {
+  const error = document.getElementById('assistant-error');
+  if (error) {
+    error.innerHTML = message;
+  }
+}
+
+// Generate needs both required fields. Copy and Save need text in the editor.
+export function updateButtons() {
   const generate = document.getElementById('generate');
-  const copy = document.getElementById('copy');
   if (generate && generate.dataset.busy !== 'true') {
     generate.disabled = !valueOf('opportunity') || !valueOf('key-points');
+    generate.textContent = valueOf('editor') ? 'Generate again' : 'Generate';
   }
-  if (copy) {
-    copy.disabled = !valueOf('editor');
+  const empty = !valueOf('editor');
+  for (const id of ['copy', 'save']) {
+    const button = document.getElementById(id);
+    if (button) {
+      button.disabled = empty;
+    }
   }
 }
 
 async function generateLetter() {
-  const generate = document.getElementById('generate');
-  const status = document.getElementById('assistant-status');
-  const error = document.getElementById('assistant-error');
-
-  generate.dataset.busy = 'true';
-  generate.disabled = true;
-  generate.textContent = 'Writing…';
-  status.textContent = 'The assistant is writing your letter. This can take up to 10 seconds.';
-  error.textContent = '';
-
-  const result = await requestDraft({
+  const inputs = {
     opportunity: valueOf('opportunity'),
     field: valueOf('field'),
     keyPoints: valueOf('key-points'),
-  });
+  };
+  if (!inputs.opportunity || !inputs.keyPoints) {
+    showError(MESSAGES.missing);
+    return;
+  }
+  if (inputs.opportunity.length + inputs.field.length + inputs.keyPoints.length > MAX_INPUT_CHARS) {
+    showError(MESSAGES.tooLong);
+    return;
+  }
+
+  const generate = document.getElementById('generate');
+  generate.dataset.busy = 'true';
+  generate.disabled = true;
+  generate.textContent = 'Writing…';
+  document.getElementById('assistant-status').textContent =
+    'The assistant is writing your letter. This can take up to 10 seconds.';
+  showError('');
+
+  const result = await requestDraft(inputs);
 
   // The user may have left the screen while waiting.
   const editor = document.getElementById('editor');
   if (!editor) {
     return;
   }
-
   if (result.ok) {
     editor.value = result.text;
   } else {
     // The editor and inputs keep their text (R11).
-    document.getElementById('assistant-error').textContent = ERROR_MESSAGE;
+    showError(messageForStatus(result.status));
   }
-
   generate.dataset.busy = 'false';
-  generate.textContent = 'Generate';
   document.getElementById('assistant-status').textContent = '';
   updateButtons();
 }
@@ -134,4 +153,6 @@ export function setupAssistant() {
       copyLetter();
     }
   });
+
+  setupAssistantSave(showError);
 }
