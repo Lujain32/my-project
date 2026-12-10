@@ -1,0 +1,99 @@
+/* Shared motion (ticket 10). Kept apart from styles.css for rule 6. */
+
+/* When focus moves to the main area, keep its top below the sticky nav. */
+main {
+  scroll-margin-top: 80px;
+}
+
+/* Each screen fades in when it opens. */
+main > * {
+  animation: screen-in 0.35s ease-out both;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > * {
+    animation: none;
+  }
+}
+
+/* Cards rise into place one after another. */
+.card,
+.doc-row {
+  animation: card-in 0.45s ease-out both;
+}
+
+.card:nth-child(2) { animation-delay: 0.05s; }
+.card:nth-child(3) { animation-delay: 0.1s; }
+.card:nth-child(4) { animation-delay: 0.15s; }
+.card:nth-child(5) { animation-delay: 0.2s; }
+.card:nth-child(n + 6) { animation-delay: 0.25s; }
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .doc-row {
+    animation: none;
+  }
+}
+
+/* Letter Assistant (ticket 10): a moving "…" while the letter is written,
+   and a soft shimmer on the editor while it waits. */
+.assistant-status--busy::after {
+  content: "";
+  display: inline-block;
+  width: 1.2em;
+  animation: dots 1.2s steps(4) infinite;
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@keyframes dots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75% { content: "..."; }
+}
+
+.assistant-editor--waiting {
+  background: linear-gradient(100deg, var(--white) 30%, var(--navy-50) 50%, var(--white) 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+.assistant-count {
+  margin: 4px 0 0;
+  color: var(--slate-600);
+  font-size: 12px;
+  text-align: right;
+}
+
+.assistant-count--over {
+  color: var(--danger-700);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-status--busy::after,
+  .assistant-editor--waiting {
+    animation: none;
+  }
+}
