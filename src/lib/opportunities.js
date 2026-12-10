@@ -49,13 +49,40 @@ export function canApply(opportunity, nationality) {
   return allowed.includes('ALL') || allowed.includes(nationality);
 }
 
-// The listings to show: ones this nationality can apply to,
-// and closed ones only when showClosed is true.
-export function visibleOpportunities(opportunities, { nationality, showClosed, today }) {
+// Empty filters, used on first visit and by Clear filters (ticket 06).
+export const NO_FILTERS = { field: '', level: '', funding: '', country: '', keyword: '' };
+
+// True when the listing passes the four filters and the keyword search.
+// An empty filter lets everything through. The keyword matches the title,
+// provider and summary, ignoring upper and lower case.
+export function matchesFilters(opportunity, filters = NO_FILTERS) {
+  const { field, level, funding, country, keyword } = { ...NO_FILTERS, ...filters };
+  if (field && !opportunity.fields.includes(field)) return false;
+  if (level && opportunity.level !== level) return false;
+  if (funding && opportunity.funding !== funding) return false;
+  if (country && opportunity.country !== country) return false;
+  const words = keyword.trim().toLowerCase();
+  if (words) {
+    const text = `${opportunity.title} ${opportunity.provider} ${opportunity.summary}`.toLowerCase();
+    if (!text.includes(words)) return false;
+  }
+  return true;
+}
+
+// The listings to show: ones this nationality can apply to, that pass the
+// filters, and closed ones only when showClosed is true.
+export function visibleOpportunities(opportunities, { nationality, showClosed, today, filters }) {
   return opportunities.filter(
     (opportunity) =>
-      canApply(opportunity, nationality) && (showClosed || !isClosed(opportunity, today)),
+      canApply(opportunity, nationality) &&
+      (showClosed || !isClosed(opportunity, today)) &&
+      matchesFilters(opportunity, filters),
   );
+}
+
+// Countries for the country filter, built from the data, A to Z.
+export function countriesIn(opportunities) {
+  return [...new Set(opportunities.map((o) => o.country))].sort();
 }
 
 // Only https:// links are shown. A value like "javascript:..." would

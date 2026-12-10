@@ -1,7 +1,8 @@
 import '../styles/opportunities.css';
+import '../styles/cards.css';
 import opportunities from '../../data/opportunities.json';
-import { NATIONALITIES } from '../nationalities.js';
 import { getPrefs, setPrefs } from '../storage.js';
+import { escapeHtml } from '../lib/html.js';
 import {
   visibleOpportunities,
   deadlineText,
@@ -9,28 +10,15 @@ import {
   isClosingSoon,
   formatDate,
   isSafeUrl,
+  countriesIn,
+  NO_FILTERS,
 } from '../lib/opportunities.js';
+import { filtersHtml, FILTER_IDS, LEVEL_LABELS } from './opportunity-filters.js';
 
-const LEVEL_LABELS = {
-  masters: "Master's",
-  phd: 'PhD',
-  internship: 'Internship',
-  training: 'Training',
-};
-
-// Not saved: Show closed starts unticked on every visit.
+// Not saved: filters and Show closed start empty on every visit.
+// Nationality is a saved preference, not a filter.
 let showClosed = false;
-
-// Text from the data file goes into HTML, so characters like < and "
-// are escaped first. Otherwise a title with "<" could break the page.
-function escapeHtml(text) {
-  return String(text)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
+let filters = { ...NO_FILTERS };
 
 function cardHtml(opportunity, today) {
   const closed = isClosed(opportunity, today);
@@ -49,7 +37,11 @@ function cardHtml(opportunity, today) {
         <h2 class="card__title">${escapeHtml(opportunity.title)}</h2>
         <p class="card__meta">${escapeHtml(opportunity.provider)} · ${escapeHtml(opportunity.country)}</p>
       </div>
-      <p class="card__deadline${soon ? ' card__deadline--soon' : ''}">${deadlineText(opportunity, today)}</p>
+      <p class="card__summary">${escapeHtml(opportunity.summary)}</p>
+      ${opportunity.eligibilityNote ? `<p class="card__note">${escapeHtml(opportunity.eligibilityNote)}</p>` : ''}
+      <p class="card__deadline${soon ? ' card__deadline--soon' : ''}">${deadlineText(opportunity, today)}${
+        opportunity.deadline ? ` · ${formatDate(opportunity.deadline)}` : ''
+      }</p>
       <div class="card__foot">
         ${
           isSafeUrl(opportunity.officialUrl)
@@ -69,30 +61,28 @@ function countText(count) {
 }
 
 // The empty-state message, or '' when there are listings to show (design.md, S1 Empty).
-function emptyMessage(visibleCount, nationality, today) {
+function emptyHtml(visibleCount, nationality, today) {
   if (opportunities.length === 0) {
-    return 'No opportunities have been added yet.';
+    return '<p class="empty">No opportunities have been added yet.</p>';
   }
   if (visibleCount > 0) {
     return '';
   }
   const closedWouldMatch =
     !showClosed &&
-    visibleOpportunities(opportunities, { nationality, showClosed: true, today }).length > 0;
-  return closedWouldMatch
+    visibleOpportunities(opportunities, { nationality, showClosed: true, today, filters }).length > 0;
+  const message = closedWouldMatch
     ? 'No opportunities match. Try clearing a filter, or show closed ones.'
     : 'No opportunities match. Try clearing a filter.';
+  return `<div class="empty"><p>${message}</p><button class="button button--secondary" type="button" id="clear-filters-empty">Clear filters</button></div>`;
 }
 
 function resultsHtml(nationality, today) {
-  const visible = visibleOpportunities(opportunities, { nationality, showClosed, today });
-  const message = emptyMessage(visible.length, nationality, today);
-  if (message) {
-    return { count: visible.length, html: `<p class="empty">${message}</p>` };
-  }
+  const visible = visibleOpportunities(opportunities, { nationality, showClosed, today, filters });
+  const empty = emptyHtml(visible.length, nationality, today);
   return {
     count: visible.length,
-    html: `<div class="card-grid">${visible.map((o) => cardHtml(o, today)).join('')}</div>`,
+    html: empty || `<div class="card-grid">${visible.map((o) => cardHtml(o, today)).join('')}</div>`,
   };
 }
 
@@ -111,37 +101,58 @@ function updateResults() {
 
 export function opportunitiesScreen() {
   showClosed = false;
+  filters = { ...NO_FILTERS };
   const { nationality } = getPrefs();
   const { count, html } = resultsHtml(nationality, new Date());
 
-  const options = NATIONALITIES.map(
-    (n) => `<option value="${n.code}"${n.code === nationality ? ' selected' : ''}>${n.name}</option>`,
-  ).join('');
-
   return `
     <h1 class="page-title">Opportunities</h1>
-    <div class="controls">
-      <div class="field">
-        <label class="field__label" for="nationality">My nationality</label>
-        <select class="field__select" id="nationality">${options}</select>
-      </div>
-      <label class="check"><input type="checkbox" id="show-closed"> Show closed</label>
-    </div>
+    <p class="page-intro">Funded scholarships and internships for IT and AI students. Every listing links to its official page.</p>
+    ${filtersHtml({ nationality, filters, countries: countriesIn(opportunities) })}
     <p class="result-count" id="result-count" aria-live="polite">${countText(count)}</p>
     <div id="results">${html}</div>
   `;
 }
 
+// Clear filters resets the four filters and the search, not nationality (ticket 06).
+function clearFilters() {
+  filters = { ...NO_FILTERS };
+  for (const id of Object.keys(FILTER_IDS)) {
+    const control = document.getElementById(id);
+    if (control) control.value = '';
+  }
+  updateResults();
+  document.getElementById('keyword')?.focus();
+}
+
 // Called once from main.js. One listener on the whole page handles the
-// two controls, because the screen's HTML is replaced on every visit.
+// controls, because the screen's HTML is replaced on every visit.
 export function setupOpportunities() {
   document.addEventListener('change', (event) => {
-    if (event.target.id === 'nationality') {
+    const { id } = event.target;
+    if (id === 'nationality') {
       setPrefs({ ...getPrefs(), nationality: event.target.value });
       updateResults();
-    } else if (event.target.id === 'show-closed') {
+    } else if (id === 'show-closed') {
       showClosed = event.target.checked;
       updateResults();
+    } else if (FILTER_IDS[id] && id !== 'keyword') {
+      filters = { ...filters, [FILTER_IDS[id]]: event.target.value };
+      updateResults();
+    }
+  });
+
+  // The keyword search updates as the user types.
+  document.addEventListener('input', (event) => {
+    if (event.target.id === 'keyword') {
+      filters = { ...filters, keyword: event.target.value };
+      updateResults();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (event.target.id === 'clear-filters' || event.target.id === 'clear-filters-empty') {
+      clearFilters();
     }
   });
 }

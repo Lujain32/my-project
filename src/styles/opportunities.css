@@ -1,9 +1,8 @@
 /* Opportunities screen (ticket 02). Colors come from src/styles.css. */
 .controls {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 16px 24px;
+  flex-direction: column;
+  gap: 16px;
   margin-bottom: 16px;
   padding: 20px;
   border: 1px solid var(--navy-200);
@@ -11,11 +10,23 @@
   background: var(--white);
 }
 
+.controls__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+}
+
 .field {
   display: flex;
+  flex: 1 1 160px;
   flex-direction: column;
   gap: 4px;
-  min-width: 220px;
+  min-width: 0;
+}
+
+.field--search {
+  flex: 2 1 240px;
 }
 
 .field__label {
@@ -61,125 +72,27 @@
   color: var(--slate-600);
 }
 
-.card-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-}
-
-@media (min-width: 768px) {
-  .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 20px;
-  border: 1px solid var(--navy-200);
-  border-radius: 12px;
-  background: var(--white);
-}
-
-.card--closed {
-  background: var(--navy-50);
-}
-
-.card--closed .card__title {
+.page-intro {
+  margin: -8px 0 16px;
   color: var(--slate-600);
 }
 
-.card__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.badge {
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--navy-50);
-  color: var(--navy-700);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-}
-
-.badge--success {
-  background: var(--success-50);
-  color: var(--success-700);
-}
-
-.badge--warning {
-  background: var(--warning-50);
-  color: var(--warning-700);
-}
-
-.badge--closed {
-  background: var(--navy-100);
-  color: var(--navy-800);
-  font-weight: 600;
-}
-
-.card__title {
+.card__summary,
+.card__note {
   margin: 0;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 600;
-}
-
-.card__meta {
-  margin: 2px 0 0;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--slate-600);
-}
-
-.card__deadline {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.card__deadline--soon {
-  color: var(--warning-700);
-}
-
-.card__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid var(--navy-200);
-}
-
-.card__link {
-  color: var(--navy-500);
   font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
+  line-height: 22px;
 }
 
-.card__link:hover {
-  text-decoration: underline;
-}
-
-.card__link:focus-visible {
-  outline: 2px solid var(--navy-500);
-  outline-offset: 2px;
-}
-
-.card__verified {
-  font-size: 12px;
+.card__note {
   color: var(--slate-600);
 }
 
 .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   margin: 0;
   padding: 32px 24px;
   border: 1px dashed var(--control-border);
@@ -187,4 +100,19 @@
   background: var(--white);
   text-align: center;
   color: var(--slate-600);
+}
+
+.empty p {
+  margin: 0;
+}
+
+/* Phones: filters go two by two instead of one per row (canvas n6). */
+@media (max-width: 600px) {
+  .controls__row .field {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  .controls__row .field--search {
+    flex-basis: 100%;
+  }
 }

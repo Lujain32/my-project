@@ -1,0 +1,8 @@
+[
+  { "id": "missing-fields", "title": "No provider" },
+  { "id": "bad-date", "title": "T", "provider": "P", "level": "masters", "fields": ["ai"], "funding": "full", "country": "X", "deadline": "2027-02-30", "summary": "S", "requirements": [], "officialUrl": "https://example.org", "lastVerified": "2026-12-10", "eligibleNationalities": ["ALL"] },
+  { "id": "bad-date", "title": "Duplicate id", "provider": "P", "level": "masters", "fields": ["ai"], "funding": "full", "country": "X", "deadline": null, "summary": "S", "requirements": [], "officialUrl": "https://example.org", "lastVerified": "2026-12-10", "eligibleNationalities": ["ALL"] },
+  { "id": "empty-nat", "title": "T", "provider": "P", "level": "masters", "fields": ["ai"], "funding": "full", "country": "X", "deadline": null, "summary": "S", "requirements": [], "officialUrl": "https://example.org", "lastVerified": "2026-12-10", "eligibleNationalities": [] },
+  { "id": "mixed-nat", "title": "T", "provider": "P", "level": "masters", "fields": ["ai"], "funding": "full", "country": "X", "deadline": null, "summary": "S", "requirements": [], "officialUrl": "https://example.org", "lastVerified": "2026-12-10", "eligibleNationalities": ["ALL", "JO"] },
+  { "id": "unknown-code", "title": "T", "provider": "P", "level": "masters", "fields": ["ai"], "funding": "full", "country": "X", "deadline": null, "summary": "S", "requirements": [], "officialUrl": "https://example.org", "lastVerified": "2026-12-10", "eligibleNationalities": ["FR"] }
+]

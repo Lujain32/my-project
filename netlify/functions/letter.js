@@ -2,10 +2,31 @@
 // It runs on Netlify's server, not in the browser, so the Gemini API key
 // stays secret (R19). Letter content is never logged (rule 15).
 
-const MODEL = 'gemini-3.1-flash-lite';
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+// D28: when the first model is overloaded (503), the same request goes to a
+// second free model. Both share the 9-second limit below.
+const MODELS = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'];
+const geminiUrl = (model) =>
+  `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 const MAX_INPUT_CHARS = 4000; // rule 12
 const GEMINI_TIMEOUT_MS = 9000; // inside Netlify's 10-second limit (D12)
+
+// D24: a simple limit per visitor, so one person can't use up the whole
+// free Gemini quota once the site is public. It lives in memory, so it's
+// a best effort (it resets when the server restarts), not a guarantee.
+const RATE_LIMIT = 8; // letters
+const RATE_WINDOW_MS = 10 * 60 * 1000; // per 10 minutes
+const recentRequests = new Map(); // visitor -> times of their recent requests
+
+export function isRateLimited(visitor, now = Date.now()) {
+  const times = (recentRequests.get(visitor) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (times.length >= RATE_LIMIT) {
+    recentRequests.set(visitor, times);
+    return true;
+  }
+  times.push(now);
+  recentRequests.set(visitor, times);
+  return false;
+}
 
 // Rule 13: the student's voice, their facts only, nothing invented.
 // There is no minimum length on purpose: when the student gives only a few
@@ -56,9 +77,14 @@ function statusOnly(code) {
   return new Response(null, { status: code });
 }
 
-export default async function handler(request) {
+export default async function handler(request, context) {
   if (request.method !== 'POST') {
     return statusOnly(405);
+  }
+
+  const visitor = context?.ip ?? request.headers.get('x-forwarded-for') ?? 'unknown';
+  if (isRateLimited(visitor)) {
+    return statusOnly(429); // the browser shows "The assistant is busy…"
   }
 
   let body;
@@ -82,25 +108,33 @@ export default async function handler(request) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
 
-  try {
-    const reply = await fetch(GEMINI_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: INSTRUCTIONS }] },
-        contents: [{ role: 'user', parts: [{ text: buildPrompt(checked.inputs) }] }],
-        // Keep Gemini 3's default temperature: Google warns that lower values can
-        // make it loop. "minimal" thinking and an output cap keep the reply fast,
-        // so it fits inside the 9 seconds (D12).
-        generationConfig: {
-          thinkingConfig: { thinkingLevel: 'minimal' },
-          maxOutputTokens: 800,
-        },
-      }),
-      signal: controller.signal,
-    });
+  const geminiBody = JSON.stringify({
+    systemInstruction: { parts: [{ text: INSTRUCTIONS }] },
+    contents: [{ role: 'user', parts: [{ text: buildPrompt(checked.inputs) }] }],
+    // Keep Gemini 3's default temperature: Google warns that lower values can
+    // make it loop. "minimal" thinking and an output cap keep the reply fast,
+    // so it fits inside the 9 seconds (D12).
+    generationConfig: {
+      thinkingConfig: { thinkingLevel: 'minimal' },
+      maxOutputTokens: 800,
+    },
+  });
 
-    if (reply.status === 429) {
+  try {
+    let reply;
+    for (const model of MODELS) {
+      reply = await fetch(geminiUrl(model), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: geminiBody,
+        signal: controller.signal,
+      });
+      if (reply.status !== 503) {
+        break; // only an overloaded model sends us to the next one
+      }
+    }
+
+    if (reply.status === 429 || reply.status === 503) {
       return statusOnly(429); // busy, or the free quota is used up
     }
     if (!reply.ok) {
