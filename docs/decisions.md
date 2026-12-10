@@ -382,3 +382,16 @@ Exact versions are recorded in `package-lock.json`.
 **Decision:** a 503 from the first model sends the same request to `gemini-3.5-flash-lite`, inside the same 9-second limit. If both are overloaded, the function answers 429, so the page says "The assistant is busy, try again in a few minutes. Your text is safe."
 
 **Rejected:** retrying the same model (it stays overloaded for hours at a time), and a paid tier (breaks zero cost).
+
+## D29. A visual polish pass before demo night (ticket 10)
+
+**Date:** 10 Dec 2026 · **Status:** Accepted
+
+**Context:** the site will be shared on LinkedIn and tried by the mentors, and the project owner wanted it to look more finished.
+
+**Decision:** no new features, only presentation:
+- **Welcome page:** a centered logo with the tagline as real text, three feature cards (Find, Write, Keep), live numbers (opportunities, nationalities, accounts needed), soft moving light, and a footer with the author.
+- **Opportunities:** a navy header band, cards that lift on hover, an amber top line on listings closing soon (the badge still says it in words, rule 19).
+- **Letter Assistant:** animated dots and a shimmer while waiting, the letter appears as if typed (about 1.5 seconds), and a 0 / 4,000 character counter.
+- **Everywhere:** a sticky navigation bar, a short fade when a screen opens, and Open Graph tags plus `public/og-image.png`, so a LinkedIn post shows a proper preview.
+- All motion is CSS, nothing loads from another site (rule 16), and people who ask their device for reduced motion get a still page.

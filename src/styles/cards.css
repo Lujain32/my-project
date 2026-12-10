@@ -13,6 +13,7 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -20,6 +21,20 @@
   border: 1px solid var(--navy-200);
   border-radius: 12px;
   background: var(--white);
+  box-shadow: 0 1px 2px rgba(11, 27, 51, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--navy-300);
+  box-shadow: 0 12px 28px rgba(11, 27, 51, 0.1);
+}
+
+/* A thin amber line on top of listings that close within 10 days.
+   The "Closing soon" badge says it in words too (rule 19). */
+.card--soon {
+  border-top: 3px solid var(--warning-700);
 }
 
 .card--closed {

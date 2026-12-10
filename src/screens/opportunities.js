@@ -26,7 +26,7 @@ function cardHtml(opportunity, today) {
   const fullyFunded = opportunity.funding === 'full';
 
   return `
-    <article class="card${closed ? ' card--closed' : ''}">
+    <article class="card${closed ? ' card--closed' : ''}${soon ? ' card--soon' : ''}">
       <div class="card__badges">
         <span class="badge">${LEVEL_LABELS[opportunity.level] ?? escapeHtml(opportunity.level)}</span>
         <span class="badge${fullyFunded ? ' badge--success' : ''}">${fullyFunded ? 'Fully funded' : 'Partially funded'}</span>
@@ -106,8 +106,11 @@ export function opportunitiesScreen() {
   const { count, html } = resultsHtml(nationality, new Date());
 
   return `
-    <h1 class="page-title">Opportunities</h1>
-    <p class="page-intro">Funded scholarships and internships for IT and AI students. Every listing links to its official page.</p>
+    <header class="page-hero">
+      <p class="page-hero__eyebrow">Scholaroo</p>
+      <h1 class="page-hero__title">Find your scholarship</h1>
+      <p class="page-hero__text">${opportunities.length} funded scholarships and internships for IT and AI students. Pick your nationality, and only what you can apply to shows. Every listing links to its official page.</p>
+    </header>
     ${filtersHtml({ nationality, filters, countries: countriesIn(opportunities) })}
     <p class="result-count" id="result-count" aria-live="polite">${countText(count)}</p>
     <div id="results">${html}</div>

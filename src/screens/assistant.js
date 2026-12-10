@@ -33,7 +33,8 @@ export function assistantScreen() {
       <div class="assistant-field">
         <label class="assistant-label" for="key-points">Key points about you <span class="assistant-required">(required)</span></label>
         <p class="assistant-hint" id="key-points-hint">Your degree, projects, and why you want this. Don't include ID numbers, phone numbers, or addresses.</p>
-        <textarea class="assistant-input assistant-textarea" id="key-points" rows="5" required aria-describedby="key-points-hint"></textarea>
+        <textarea class="assistant-input assistant-textarea" id="key-points" rows="5" required aria-describedby="key-points-hint char-count"></textarea>
+        <p class="assistant-count" id="char-count">0 / 4,000 characters</p>
       </div>
 
       <div class="assistant-actions">
@@ -65,6 +66,40 @@ function showError(message) {
   if (error) {
     error.innerHTML = message;
   }
+}
+
+// Shows how much of the 4,000-character limit the three inputs use.
+function updateCount() {
+  const count = document.getElementById('char-count');
+  if (!count) return;
+  const used = ['opportunity', 'field', 'key-points'].reduce((sum, id) => sum + valueOf(id).length, 0);
+  count.textContent = `${used.toLocaleString('en')} / 4,000 characters`;
+  count.classList.toggle('assistant-count--over', used > MAX_INPUT_CHARS);
+}
+
+// The letter appears as if being typed, over about 1.5 seconds. People who
+// ask their device for less motion get the whole letter at once.
+function typeOut(editor, text) {
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    editor.value = text;
+    return Promise.resolve();
+  }
+  editor.readOnly = true;
+  const step = Math.max(2, Math.ceil(text.length / 90));
+  let shown = 0;
+  return new Promise((resolve) => {
+    const timer = setInterval(() => {
+      shown += step;
+      editor.value = text.slice(0, shown);
+      editor.scrollTop = editor.scrollHeight;
+      if (shown >= text.length) {
+        clearInterval(timer);
+        editor.readOnly = false;
+        resolve();
+      }
+    }, 16);
+  });
 }
 
 // Generate needs both required fields. Copy and Save need text in the editor.
@@ -102,8 +137,10 @@ async function generateLetter() {
   generate.dataset.busy = 'true';
   generate.disabled = true;
   generate.textContent = 'Writing…';
-  document.getElementById('assistant-status').textContent =
-    'The assistant is writing your letter. This can take up to 10 seconds.';
+  const status = document.getElementById('assistant-status');
+  status.textContent = 'The assistant is writing your letter. This can take up to 10 seconds.';
+  status.classList.add('assistant-status--busy');
+  document.getElementById('editor').classList.add('assistant-editor--waiting');
   showError('');
 
   const result = await requestDraft(inputs);
@@ -113,8 +150,10 @@ async function generateLetter() {
   if (!editor) {
     return;
   }
+  editor.classList.remove('assistant-editor--waiting');
+  document.getElementById('assistant-status').classList.remove('assistant-status--busy');
   if (result.ok) {
-    editor.value = result.text;
+    await typeOut(editor, result.text);
   } else {
     // The editor and inputs keep their text (R11).
     showError(messageForStatus(result.status));
@@ -140,6 +179,9 @@ export function setupAssistant() {
   document.addEventListener('input', (event) => {
     if (['opportunity', 'key-points', 'editor'].includes(event.target.id)) {
       updateButtons();
+    }
+    if (['opportunity', 'field', 'key-points'].includes(event.target.id)) {
+      updateCount();
     }
     if (event.target.id === 'editor') {
       document.getElementById('copy-status').textContent = '';

@@ -1,4 +1,5 @@
 import './styles.css';
+import './styles/motion.css';
 import { startRouter } from './router.js';
 import { setupOpportunities } from './screens/opportunities.js';
 import { setupAssistant } from './screens/assistant.js';
