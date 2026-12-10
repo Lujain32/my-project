@@ -369,7 +369,9 @@ Exact versions are recorded in `package-lock.json`.
 
 **Decision:** the 10 listings were checked on 10 Dec 2026: MBZUAI MSc and PhD, KAUST MS and VSRP, Erasmus Mundus DEAI, Stipendium Hungaricum, Türkiye Scholarships, OIST Research Internship, Fulbright for Jordanians, and Chevening (closed, kept to show **Show closed**). The old DAAD EPOS entry was removed: EPOS has no single deadline (each course sets its own), and its nationality list had been guessed.
 
-**Known gaps:** three 2027 dates aren't on the official pages yet (DEAI, Stipendium Hungaricum, Türkiye). Each card says so in its summary. Re-check them when the calls open.
+**Update, same day:** the project owner asked for 30 listings, so 20 more were added and checked on 10 Dec 2026 (EPFL, Politecnico di Milano, ETH summer fellowship, UTRIP, CYBERSURE, Aalto, Gates Cambridge, Oxford Clarendon, EDISS, KTH, EMILDAI, CERN summer students, 28DIGITAL, NL Scholarship, HBKU, IPCVai, Swedish Institute, Chinese Government Scholarship at Nankai, Google Summer of Code, University of Twente). The file is now ordered by deadline, soonest first.
+
+**Known gaps:** some 2027 dates aren't on the official pages yet (DEAI, Stipendium Hungaricum, Türkiye, EMILDAI, IPCVai, Google Summer of Code). Each card says so in its summary or note. Re-check them when the calls open.
 
 ## D28. A second model when Gemini is overloaded
 
