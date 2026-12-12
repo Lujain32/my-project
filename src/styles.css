@@ -8,6 +8,7 @@
   --navy-300: #afc3e3;
   --navy-50: #eef3fa;
   --white: #ffffff;
+  --sky: #a8dceb; /* from the logo */
   --slate-600: #5b6b82;
   --slate-500: #64748b;
   --danger-50: #fde8e8;
@@ -54,8 +55,12 @@ body {
   left: 16px;
 }
 
-/* Navigation bar */
+/* Navigation bar: stays at the top while scrolling. */
 .nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 20px rgba(11, 27, 51, 0.18);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

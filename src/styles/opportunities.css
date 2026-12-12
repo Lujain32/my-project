@@ -72,9 +72,35 @@
   color: var(--slate-600);
 }
 
-.page-intro {
-  margin: -8px 0 16px;
-  color: var(--slate-600);
+.page-hero {
+  margin-bottom: 20px;
+  padding: 28px 28px 26px;
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgba(47, 85, 151, 0.7), transparent 70%),
+    var(--navy-900);
+  color: var(--white);
+}
+
+.page-hero__eyebrow {
+  margin: 0 0 4px;
+  color: var(--sky);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.page-hero__title {
+  margin: 0 0 6px;
+  font-size: 30px;
+  line-height: 38px;
+}
+
+.page-hero__text {
+  max-width: 680px;
+  margin: 0;
+  color: var(--navy-200);
 }
 
 .card__summary,

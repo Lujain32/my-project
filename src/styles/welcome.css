@@ -1,6 +1,5 @@
-/* Welcome page (ticket 09). Colors come from src/styles.css. */
+/* Welcome page (tickets 09 and 10). Colors come from src/styles.css. */
 
-/* On the welcome page the whole screen is navy and the nav bar is hidden. */
 body.is-welcome {
   background: var(--navy-900);
 }
@@ -9,14 +8,44 @@ body.is-welcome .nav {
   display: none;
 }
 
+/* Full width on the welcome page, so the glow reaches the edges. */
+body.is-welcome main {
+  max-width: none;
+  padding: 0;
+}
+
 .welcome {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  color: var(--white);
+}
+
+/* Two soft, slowly drifting lights behind the content. */
+.welcome__glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 35% at 78% 18%, rgba(47, 85, 151, 0.55), transparent 70%),
+    radial-gradient(35% 30% at 15% 85%, rgba(36, 70, 127, 0.5), transparent 70%);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(-4%, 3%) scale(1.05);
+  }
+}
+
+.welcome__inner {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 20px;
-  min-height: calc(100vh - 80px);
-  color: var(--white);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 24px 32px;
   text-align: center;
 }
 
@@ -24,67 +53,146 @@ body.is-welcome .nav {
   margin: 0;
 }
 
+
+.welcome__logo {
+  width: min(620px, 100%);
+}
+
 .welcome__logo img {
   display: block;
-  width: min(720px, 100%);
+  width: 100%;
   height: auto;
+  animation: rise 0.8s ease-out both;
+}
+
+.welcome__tagline {
+  margin: -4px 0 0;
+  color: var(--sky);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  /* Letter spacing adds space after the last letter too; this evens it out. */
+  padding-left: 0.32em;
+  text-transform: uppercase;
+  animation: rise 0.8s 0.1s ease-out both;
 }
 
 .welcome__lead {
-  max-width: 620px;
+  max-width: 640px;
   margin: 0;
+  color: var(--navy-100);
   font-size: 20px;
   line-height: 30px;
+  animation: rise 0.8s 0.2s ease-out both;
 }
 
-.welcome__points {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--navy-300);
-}
-
-.welcome__points strong {
-  color: var(--white);
-}
-
-/* The see-through button: a white outline on the navy page. */
+/* The see-through button: a white outline with a soft glow. */
 .welcome__button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin-top: 8px;
-  padding: 12px 32px;
+  padding: 14px 40px;
   border: 2px solid var(--white);
   border-radius: 999px;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.04);
   color: var(--white);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   text-decoration: none;
+  box-shadow: 0 0 0 0 rgba(168, 220, 235, 0.45);
+  transition: background 0.2s, box-shadow 0.3s;
+  animation: rise 0.8s 0.3s ease-out both;
 }
 
 .welcome__button:hover {
   background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 28px 2px rgba(168, 220, 235, 0.35);
+}
+
+.welcome__arrow {
+  transition: transform 0.2s;
+}
+
+.welcome__button:hover .welcome__arrow {
+  transform: translateX(4px);
 }
 
 .welcome__button:focus-visible {
-  outline: 3px solid var(--navy-300);
-  outline-offset: 3px;
+  outline: 3px solid var(--sky);
+  outline-offset: 4px;
+}
+
+.welcome__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--navy-300);
+  font-size: 15px;
+  animation: rise 0.8s 0.4s ease-out both;
+}
+
+.welcome__stats strong {
+  margin-right: 6px;
+  color: var(--white);
+  font-size: 22px;
+}
+
+.welcome__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .welcome__foot {
-  margin: 0;
-  font-size: 13px;
+  margin: 12px 0 0;
   color: var(--navy-300);
+  font-size: 13px;
 }
 
-@media (max-width: 600px) {
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 700px) {
+  .welcome__inner {
+    padding-top: 32px;
+  }
+
+  .welcome__tagline {
+    font-size: 14px;
+  }
+
   .welcome__lead {
     font-size: 17px;
     line-height: 26px;
+  }
+
+  .welcome__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* People who ask their device for less motion get a still page. */
+@media (prefers-reduced-motion: reduce) {
+  .welcome__glow,
+  .welcome__logo img,
+  .welcome__tagline,
+  .welcome__lead,
+  .welcome__button,
+  .welcome__stats,
+  .welcome-card {
+    animation: none;
   }
 }

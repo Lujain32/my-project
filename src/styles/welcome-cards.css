@@ -1,0 +1,45 @@
+/* The three feature cards on the welcome page (ticket 10). */
+
+/* Glass cards that float up one after another. */
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 20px;
+  border: 1px solid rgba(175, 195, 227, 0.22);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s, border-color 0.25s;
+  animation: rise 0.8s calc(0.5s + var(--delay)) ease-out both;
+}
+
+.welcome-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 220, 235, 0.6);
+}
+
+.welcome-card__icon svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--sky);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.welcome-card__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.welcome-card__text {
+  margin: 0;
+  color: var(--navy-300);
+  font-size: 14px;
+  line-height: 22px;
+}
+
